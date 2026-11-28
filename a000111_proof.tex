@@ -1,0 +1,129 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Proof of the conjectured continued fraction\\ for the ordinary generating function of OEIS A000111}
+\author{Kuldip Kayada}
+\date{November 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The OEIS entry A000111 (Euler or up/down numbers) lists the formula
+``G.f.: conjecture: $1 + T(0)\,x/(1-x)$'' with a continued fraction for $T(k)$.
+We show that the tails of this continued fraction are a simple rescaling of the
+tails of the known J-fraction $1 + x/(1-x-x^2/(1-2x-3x^2/(1-3x-6x^2/\cdots)))$,
+which proves the conjecture.
+\end{abstract}
+
+\section{The statement}
+Let $a(n)$ denote A000111, so $\sum_{n\ge0} a(n)x^n/n! = \sec x + \tan x$ and
+$a(0),a(1),\dots = 1,1,1,2,5,16,61,272,1385,\dots$. Write $A(x)=\sum_{n\ge0}a(n)x^n$
+for the ordinary generating function, viewed as a formal power series.
+The entry contains the line
+\[
+\text{G.f.: conjecture: } 1 + \frac{T(0)\,x}{1-x},\qquad
+T(k) = 1 - \frac{x^2(k+1)(k+2)}{x^2(k+1)(k+2) - 2\,(1-x(k+1))(1-x(k+2))/T(k+1)}.
+\tag{1}
+\]
+The entry also contains the J-fraction
+\[
+A(x) = 1 + \cfrac{x}{1 - x - \cfrac{1\cdot x^2}{1 - 2x - \cfrac{3x^2}{1 - 3x - \cfrac{6x^2}{\ddots}}}}
+\tag{2}
+\]
+that is, $A = 1 + x/J_0$ with
+\[
+J_k = 1 - (k+1)x - \frac{\tfrac{(k+1)(k+2)}{2}\,x^2}{J_{k+1}}.
+\tag{3}
+\]
+This J-fraction, with coefficients $\gamma_n = n+1$ and $\beta_n = n(n+1)/2$,
+is a known theorem: it was found empirically by P.~D.~Hanna in the OEIS (2006),
+follows from a general 1890 result of Stieltjes, and has a combinatorial proof by
+Josuat-Verg\`es; see Sokal~\cite{S}, equation~(4.13) and the references there.
+
+Both (1) and (3) are understood in the usual way for formal continued fractions:
+truncate at depth $N$ and let $N\to\infty$ in the $x$-adic topology. Every
+denominator that occurs has constant term $1$ or $-2$, so it is invertible in
+$\mathbb{Q}[[x]]$.
+
+\section{The tail identity}
+\begin{lemma}
+Fix $N\ge0$. Define $T_N(N)=1$ and $T_N(k)$ for $k<N$ by the recurrence in (1).
+Define $J_N^{(N)} = 1-(N+1)x$ and $J_N^{(k)}$ for $k<N$ by the recurrence (3).
+Then for all $0\le k\le N$,
+\[
+T_N(k) = \frac{1-(k+1)x}{J_N^{(k)}}.
+\]
+\end{lemma}
+
+\begin{proof}
+Downward induction on $k$. For $k=N$ both sides equal $1$.
+Suppose the identity holds at $k+1$. Put $a = 1-(k+1)x$, $J = J_N^{(k+1)}$ and
+$c = (k+1)(k+2)x^2$. By hypothesis $T_N(k+1) = (1-(k+2)x)/J$, so
+\[
+\frac{2(1-(k+1)x)(1-(k+2)x)}{T_N(k+1)} = 2aJ,
+\]
+and the recurrence (1) gives
+\[
+T_N(k) = 1 - \frac{c}{c - 2aJ} = \frac{2aJ}{2aJ - c}.
+\]
+On the other hand, by (3),
+\[
+\frac{a}{J_N^{(k)}} = \frac{a}{a - (c/2)/J} = \frac{aJ}{aJ - c/2} = \frac{2aJ}{2aJ - c}.
+\]
+The two expressions agree, which completes the induction.
+\end{proof}
+
+\section{The theorem}
+\begin{theorem}
+The conjectured formula (1) holds:
+$\displaystyle 1 + \frac{T(0)\,x}{1-x} = \sum_{n\ge0} a(n)\,x^n.$
+\end{theorem}
+
+\begin{proof}
+By the lemma with $k=0$, for every depth $N$,
+\[
+1 + \frac{T_N(0)\,x}{1-x} = 1 + \frac{x}{1-x}\cdot\frac{1-x}{J_N^{(0)}} = 1 + \frac{x}{J_N^{(0)}}.
+\]
+The right side is the depth-$N$ truncation of the J-fraction (2). Changing $J_{N}$
+by a series of order $O(x)$ changes $J_0$ only at order $x^{2N+1}$ and beyond, since
+each level of (3) multiplies by $x^2$. Hence the truncations of (2) converge
+$x$-adically to $A(x)$, and therefore so do the truncations of (1). Taking
+$N\to\infty$ gives the claim.
+\end{proof}
+
+\paragraph{Remark.} In closed form, the tails of (1) are
+$T(k) = (1-(k+1)x)/J_k$, where $J_k$ are the tails of (2). So (1) is the
+J-fraction (2) after the substitution $J_k \mapsto (1-(k+1)x)/T(k)$.
+
+\section{Verification}
+Evaluating (1) exactly over $\mathbb{Q}$ with depth $N=14$ and expanding to order
+$x^{15}$ gives
+\[
+1, 1, 1, 2, 5, 16, 61, 272, 1385, 7936, 50521, 353792, 2702765, 22368256, 199360981, 1903757312,
+\]
+which matches A000111 term for term.
+
+\section{Proposed OEIS edit}
+Replace the line
+\begin{quote}\small
+G.f.: conjecture: 1 + T(0)*x/(1-x), where T(k) = 1 - x\^{}2*(k+1)*(k+2)/(x\^{}2*(k+1)*(k+2) - 2*(1-x*(k+1))*(1-x*(k+2))/T(k+1)).
+\end{quote}
+with
+\begin{quote}\small
+G.f.: 1 + T(0)*x/(1-x), where T(k) = 1 - x\^{}2*(k+1)*(k+2)/(x\^{}2*(k+1)*(k+2) - 2*(1-x*(k+1))*(1-x*(k+2))/T(k+1)).
+This follows from the J-fraction G.f. 1 + x/(1-x-x\^{}2/(1-2x-3x\^{}2/(1-3x-6x\^{}2/...))):
+if J(k) = 1-(k+1)*x-((k+1)*(k+2)/2)*x\^{}2/J(k+1) are its tails, then T(k) = (1-(k+1)*x)/J(k). See A. D. Sokal, arXiv:1804.04498, eq. (4.13), for the J-fraction. - Kuldip Kayada, Nov 28 2026
+\end{quote}
+
+\begin{thebibliography}{9}
+\bibitem{S} A. D. Sokal, The Euler and Springer numbers as moment sequences,
+\emph{Expositiones Mathematicae} (2019); arXiv:1804.04498.
+\bibitem{O} OEIS Foundation Inc., The On-Line Encyclopedia of Integer Sequences,
+entry A000111, \url{https://oeis.org/A000111}.
+\bibitem{G} S. N. Gladkovskii, Continued fraction expansion for function
+$\sec(x)+\tan(x)$, arXiv:1208.2243.
+\end{thebibliography}
+\end{document}
